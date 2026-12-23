@@ -172,6 +172,10 @@
   align-items: center;
 }
 
+.buttonContent {
+  gap: 6px;
+}
+
 .switchLabel {
   display: inline-flex;
   align-items: center;
@@ -401,7 +405,7 @@
 .rawLog,
 .logRow,
 .errorLogContent {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: $font-mono;
   font-size: 12px;
   line-height: 1.65;
   font-variant-numeric: tabular-nums;
@@ -542,7 +546,7 @@
   }
   :global(.item-title) {
     overflow-wrap: anywhere;
-    font-family: ui-monospace, monospace;
+    font-family: $font-mono;
     font-size: 13px;
   }
   :global(.item-actions) {

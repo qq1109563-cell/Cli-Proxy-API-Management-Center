@@ -51,6 +51,19 @@
   }
 }
 
+.face {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary-solid) 24%, var(--bg-primary));
+  object-fit: cover;
+
+  &[data-asleep] {
+    filter: grayscale(0.85);
+  }
+}
+
 .hero {
   position: absolute;
   inset: 0;

@@ -6,12 +6,12 @@ const defaultStyles: Record<string, string> = {};
 
 /**
  * 根据成功率 (0–1) 在三个色标之间做 RGB 线性插值
- * 0 → 红 (#ef4444)  →  0.5 → 金黄 (#facc15)  →  1 → 绿 (#22c55e)
+ * 0 → 红 (#ef4444)  →  0.5 → 金黄 (#facc15)  →  1 → 绿 (#34ab92)
  */
 const COLOR_STOPS = [
   { r: 239, g: 68, b: 68 }, // #ef4444
   { r: 250, g: 204, b: 21 }, // #facc15
-  { r: 34, g: 197, b: 94 }, // #22c55e
+  { r: 52, g: 171, b: 146 }, // #34ab92
 ] as const;
 
 function rateToColor(rate: number): string {

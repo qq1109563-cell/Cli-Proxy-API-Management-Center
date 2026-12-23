@@ -1,3 +1,4 @@
+import { RomeFace } from '@/components/rome/RomeFace';
 import { useState, type CSSProperties } from 'react';
 import { getAuthFileRefreshKey } from '@/features/authFiles/manualRefresh';
 import { useTranslation } from 'react-i18next';
@@ -155,6 +156,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
             title={t('auth_files.card_select', { name: file.name })}
           />
         )}
+        <RomeFace provider={providerKey} asleep={file.disabled === true} />
         <h3 className={styles.identity}>
           <span
             className={styles.providerBadge}
