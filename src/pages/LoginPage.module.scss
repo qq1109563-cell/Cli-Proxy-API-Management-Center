@@ -7,11 +7,11 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: var(--login-bg);
+  background: var(--rome-scene) center / cover no-repeat var(--login-bg);
   color: var(--text-primary);
 
   // 移动端顶部点阵横幅的高度
-  --hero-band: clamp(200px, 38dvh, 340px);
+  --hero-band: clamp(260px, 40dvh, 350px);
 }
 
 .brandPanel {
@@ -164,8 +164,13 @@
 // 自动外边距在矮屏归零，避免居中内容向上溢出到不可滚动区域。
 .column {
   width: 100%;
-  max-width: 360px;
+  max-width: 420px;
   margin-block: auto;
+  padding: 32px 30px;
+  border: 1px solid var(--rome-glass-border);
+  border-radius: 30px;
+  background: var(--rome-glass);
+  box-shadow: 0 18px 40px -20px rgb(74 60 110 / 0.4);
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -186,10 +191,10 @@
   margin: 0;
   animation: headingRise 480ms var(--ease-out-strong) 160ms both;
   font-size: clamp(26px, 2.2vw, 32px);
-  font-weight: 600;
+  font-family: var(--rome-font);
+  font-weight: 400;
   line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: var(--rome-title);
 }
 
 @media (max-height: 680px) {
@@ -212,7 +217,7 @@
 // 放在矮屏规则之后以覆盖其 padding；极矮屏（<560px）直接从顶部排布，交给滚动兜底。
 @media (max-width: $breakpoint-mobile) and (min-height: 560px) {
   .main {
-    padding-top: calc(var(--hero-band) - 128px);
+    padding-top: calc(var(--hero-band) - 52px);
   }
 }
 

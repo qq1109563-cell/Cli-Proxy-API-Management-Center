@@ -70,6 +70,10 @@
     "login": "CLI Proxy API Management Center",
     "abbr": "CPAMC"
   },
+  "rome": {
+    "title": "All roads lead to models",
+    "chariot_alt": "Claude, GPT and DeepSeek on a chariot"
+  },
   "splash": {
     "title": "CLI Proxy API",
     "subtitle": "Management Center"

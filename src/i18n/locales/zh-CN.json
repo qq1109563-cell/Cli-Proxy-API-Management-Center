@@ -70,6 +70,10 @@
     "login": "CLI Proxy API Management Center",
     "abbr": "CPAMC"
   },
+  "rome": {
+    "title": "条条大路通模型",
+    "chariot_alt": "Claude、GPT、DeepSeek 坐在马车上"
+  },
   "splash": {
     "title": "CLI Proxy API",
     "subtitle": "管理中心"

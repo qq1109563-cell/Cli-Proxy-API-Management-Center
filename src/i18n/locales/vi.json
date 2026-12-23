@@ -70,6 +70,10 @@
     "login": "Trung tâm Quản lý CLI Proxy API",
     "abbr": "CPAMC"
   },
+  "rome": {
+    "title": "Mọi con đường đều dẫn đến các mô hình",
+    "chariot_alt": "Claude, GPT và DeepSeek trên cỗ xe"
+  },
   "splash": {
     "title": "CLI Proxy API",
     "subtitle": "Trung tâm Quản lý"

@@ -9,6 +9,7 @@ import {
   IconSidebarQuota,
   IconSidebarSystem,
 } from '@/components/ui/icons';
+import { RomeBanner } from '@/components/rome/RomeCrew';
 import { InfoTip } from '@/components/ui/Tooltip';
 import { useAuthStore } from '@/stores';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
@@ -217,6 +218,8 @@ export function DashboardPage() {
         <span className={styles.washTop} />
         <span className={styles.gridWash} />
       </div>
+
+      <RomeBanner />
 
       {/* ---------- Hero ---------- */}
       <section className={styles.hero} ref={heroRef}>
