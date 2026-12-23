@@ -4,7 +4,7 @@
 
 .card {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -112,7 +112,7 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  max-width: 220px;
+  flex: 1;
 }
 
 .name {

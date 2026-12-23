@@ -8,7 +8,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(44px, 6.5vh, 76px);
+  gap: clamp(28px, 4vh, 44px);
 }
 
 /* ---------- 环境层（ambient）---------- */
@@ -73,9 +73,9 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
   gap: clamp($spacing-lg, 4vw, 56px);
   align-items: center;
-  padding-top: clamp($spacing-md, 3vh, 40px);
+  padding-top: 0;
   /* 底部留出脉搏线的呼吸空间 */
-  padding-bottom: clamp(64px, 11vh, 120px);
+  padding-bottom: clamp(56px, 8vh, 80px);
 
   @media (max-width: 900px) {
     grid-template-columns: minmax(0, 1fr);
@@ -89,7 +89,7 @@
   left: 0;
   right: 0;
   bottom: -10px;
-  height: clamp(88px, 15vh, 160px);
+  height: clamp(56px, 8vh, 84px);
   z-index: 0;
   pointer-events: none;
 }
@@ -107,7 +107,7 @@
 /* 判词标题：文案来自实时状态，短，所以敢放大 */
 .heroTitle {
   margin: 0;
-  font-size: clamp(44px, 6.2vw, 80px);
+  font-size: clamp(38px, 4.6vw, 60px);
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.035em;

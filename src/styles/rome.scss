@@ -51,6 +51,8 @@ html:not([data-theme]) {
   --rome-title-edge: #fff8f9;
   --rome-glass: rgb(255 255 255 / 0.8);
   --rome-glass-border: rgb(255 255 255 / 0.75);
+  --viz-success: #17836e;
+  --viz-failure: #d9485f;
   --rome-scene: url('@/assets/rome/bg_sky.webp');
 }
 
@@ -90,6 +92,8 @@ html[data-theme='dark'] {
   --rome-title-edge: #2a1a36;
   --rome-glass: rgb(42 29 56 / 0.84);
   --rome-glass-border: rgb(255 255 255 / 0.1);
+  --viz-success: #4cc3ab;
+  --viz-failure: #ff8b98;
   --rome-scene: url('@/assets/rome/bg_night.webp');
 }
 
@@ -125,11 +129,37 @@ html:not([data-theme='white']) {
   }
 
   .app-shell h1 span {
+    font-family: 'Outfit Rome', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+    font-weight: 700;
     -webkit-text-stroke: 0;
   }
 
   .card {
     border-radius: 20px;
+  }
+
+  .btn > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  // 空状态：打盹的小人代替收件箱图标
+  .empty-state {
+    border-radius: 20px;
+    background: var(--rome-glass);
+
+    .empty-icon {
+      width: 72px;
+      height: 72px;
+      flex-basis: 72px;
+      border: 0;
+      background: url('@/assets/rome/nap.webp') center / cover no-repeat #ffe3c8;
+
+      svg {
+        display: none;
+      }
+    }
   }
 
   .modal {
@@ -154,6 +184,11 @@ html:not([data-theme='white']) {
 
       &.active,
       &.active .nav-icon {
+        color: var(--primary-contrast);
+      }
+
+      &.active .nav-badge {
+        background: rgb(255 255 255 / 0.55);
         color: var(--primary-contrast);
       }
 

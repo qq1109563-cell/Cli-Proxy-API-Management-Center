@@ -83,6 +83,7 @@
 /* 普鲁士蓝药丸主按钮：--primary-solid 底 + --primary-contrast 字 */
 .primaryAction {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 7px;
   border: 0;
@@ -125,6 +126,7 @@
 /* 次按钮：安静的文字链接 */
 .ghostAction {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   border: 0;
@@ -178,6 +180,7 @@
   }
 
   .actions {
+    flex-wrap: wrap;
     justify-content: flex-start;
   }
 }
