@@ -1,0 +1,175 @@
+/**
+ * 罗马主题：替换默认的浅色和深色配色，在 themes.scss 之后加载。
+ * 官方的「纯白」主题只补上几个 --rome-* 变量，其余保持原样。
+ */
+
+@use './variables.scss' as *;
+
+@font-face {
+  font-family: 'Outfit Rome';
+  src: url('@/assets/rome/outfit.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: 'KuaiLe Rome';
+  src: url('@/assets/rome/kuaile.woff2') format('woff2');
+}
+
+:root {
+  --rome-font: 'KuaiLe Rome', 'Outfit Rome', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --rome-title: #ee4480;
+}
+
+// 浅色（没有 data-theme）
+html:not([data-theme]) {
+  --bg-secondary: #fdf4f7;
+  --bg-primary: #fffdfe;
+  --bg-tertiary: #fbeaf0;
+  --bg-hover: #f8dde7;
+  --bg-quinary: #fef9fb;
+  --sidebar-bg: rgb(255 255 255 / 0.68);
+  --floating-surface: #ffffff;
+
+  --text-primary: #52243a;
+  --text-secondary: #6e4258;
+  --text-tertiary: #825469;
+  --text-quaternary: #b795a5;
+
+  --border-color: #f0dbe4;
+  --border-primary: #e3c9d4;
+  --border-hover: #d6aabd;
+
+  --primary-color: #c42663;
+  --primary-hover: #d8397a;
+  --primary-active: #8c1e4a;
+  --primary-solid: #ff8fb4;
+  --primary-solid-hover: #ff9dbd;
+  --primary-contrast: #59122f;
+
+  --rome-title: #ee4480;
+  --rome-title-edge: #fff8f9;
+  --rome-glass: rgb(255 255 255 / 0.8);
+  --rome-glass-border: rgb(255 255 255 / 0.75);
+  --rome-scene: url('@/assets/rome/bg_sky.webp');
+}
+
+[data-theme='white'] {
+  --rome-title-edge: transparent;
+  --rome-glass: #ffffff;
+  --rome-glass-border: var(--border-color);
+  --rome-scene: none;
+}
+
+html[data-theme='dark'] {
+  --bg-secondary: #1f1630;
+  --bg-primary: #2a1d38;
+  --bg-tertiary: #382748;
+  --bg-hover: #453056;
+  --bg-quinary: #241930;
+  --sidebar-bg: rgb(34 22 44 / 0.74);
+  --floating-surface: #33233f;
+
+  --text-primary: #fbeef4;
+  --text-secondary: #dcc4d1;
+  --text-tertiary: #b99eae;
+  --text-quaternary: #7d6574;
+
+  --border-color: #46324f;
+  --border-primary: #5c4468;
+  --border-hover: #765a80;
+
+  --primary-color: #ffa3c2;
+  --primary-hover: #ffb7cf;
+  --primary-active: #ffc4d7;
+  --primary-solid: #ff8fb4;
+  --primary-solid-hover: #ff9dbd;
+  --primary-contrast: #59122f;
+
+  --rome-title: #ffa3c2;
+  --rome-title-edge: #2a1a36;
+  --rome-glass: rgb(42 29 56 / 0.84);
+  --rome-glass-border: rgb(255 255 255 / 0.1);
+  --rome-scene: url('@/assets/rome/bg_night.webp');
+}
+
+html:not([data-theme='white']) {
+  body {
+    font-family:
+      'Outfit Rome', 'Noto Sans SC', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI',
+      'Microsoft YaHei', sans-serif;
+  }
+
+  // 固定背景，页面滚动时不动
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--rome-scene) center / cover no-repeat;
+    pointer-events: none;
+  }
+
+  .app-shell,
+  .main-content:not(.main-content-plugin-resource) .page-transition__layer {
+    background: transparent;
+  }
+
+  .app-shell h1 {
+    color: var(--rome-title);
+    font-family: var(--rome-font);
+    font-weight: 400;
+    letter-spacing: 0;
+    -webkit-text-stroke: 6px var(--rome-title-edge);
+    paint-order: stroke fill;
+  }
+
+  .app-shell h1 span {
+    -webkit-text-stroke: 0;
+  }
+
+  .card {
+    border-radius: 20px;
+  }
+
+  .modal {
+    border-radius: 24px;
+  }
+
+  .btn {
+    border-radius: 9999px;
+
+    // 官方深色模式把主按钮文字写死成白色，粉底上看不清
+    &.btn-primary {
+      color: var(--primary-contrast);
+    }
+  }
+
+  .sidebar {
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+
+    .nav-item {
+      border-radius: 9999px;
+
+      &.active,
+      &.active .nav-icon {
+        color: var(--primary-contrast);
+      }
+
+      &.active {
+        border-color: transparent;
+        background: var(--primary-solid);
+      }
+    }
+  }
+
+  // 手机侧栏盖在内容上，不能透明
+  @media (max-width: $breakpoint-mobile) {
+    .sidebar {
+      background: var(--bg-primary);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+}

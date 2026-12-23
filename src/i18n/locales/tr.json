@@ -70,6 +70,10 @@
     "login": "CLIProxyAPI Yönetim Merkezi",
     "abbr": "CPAMC"
   },
+  "rome": {
+    "title": "Tüm yollar modellere çıkar",
+    "chariot_alt": "Savaş arabasında Claude, GPT ve DeepSeek"
+  },
   "splash": {
     "title": "CLIProxyAPI",
     "subtitle": "Yönetim Merkezi"
