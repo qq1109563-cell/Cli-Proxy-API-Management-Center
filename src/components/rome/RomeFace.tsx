@@ -6,27 +6,35 @@ import minimax from '@/assets/rome/minimax_h.webp';
 import gemini from '@/assets/rome/gemini_h.webp';
 import grok from '@/assets/rome/grok_h.webp';
 import glm from '@/assets/rome/glm_h.webp';
+import ds from '@/assets/rome/ds_h.webp';
+import doubao from '@/assets/rome/doubao_h.webp';
 import styles from './RomeCrew.module.scss';
+import { romeFaceInitial, romeFaceKey } from './romeFaceKey';
 
 const FACES: Record<string, string> = {
   claude,
-  codex: gpt,
-  openai: gpt,
+  gpt,
+  ds,
   qwen,
   kimi,
   minimax,
   gemini,
-  aistudio: gemini,
-  vertex: gemini,
-  antigravity: gemini,
-  'google-ultra': gemini,
-  xai: grok,
-  zhipu: glm,
+  grok,
+  glm,
+  doubao,
 };
 
-/** 凭证卡片上的头像；没有对应人物的提供商不显示 */
+/** 未匹配到角色时，用提供商首字母保持卡片对齐。 */
 export function RomeFace({ provider, asleep }: { provider: string; asleep?: boolean }) {
-  const src = FACES[provider.trim().toLowerCase()];
-  if (!src) return null;
-  return <img src={src} alt="" className={styles.face} data-asleep={asleep || undefined} />;
+  const key = romeFaceKey(provider);
+  const src = key ? FACES[key] : undefined;
+  if (src)
+    return <img src={src} alt="" className={styles.face} data-asleep={asleep || undefined} />;
+  const initial = romeFaceInitial(provider);
+  if (!initial) return null;
+  return (
+    <span className={styles.faceFallback} data-asleep={asleep || undefined} aria-hidden>
+      {initial}
+    </span>
+  );
 }
