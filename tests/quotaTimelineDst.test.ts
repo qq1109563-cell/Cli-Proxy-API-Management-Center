@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { expect, test } from 'bun:test';
 
 // Separate processes keep timezone changes out of the other rendering suites.
@@ -65,7 +66,7 @@ for (const { zone, date, hours, startHour = 0 } of cases) {
           console.log(JSON.stringify(output));
         `,
       ],
-      cwd: new URL('..', import.meta.url).pathname,
+      cwd: fileURLToPath(new URL('..', import.meta.url)),
       env: { ...process.env, TZ: zone },
       stdout: 'pipe',
       stderr: 'pipe',

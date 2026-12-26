@@ -68,7 +68,10 @@ function CooldownDetails({
     : t('auth_files.cooldown_models', { count: modelCount });
 
   return (
-    <details className={`${styles.section} ${elapsed ? styles.elapsed : ''}`}>
+    <details
+      data-credential-cooling={credentialWide || undefined}
+      className={`${styles.section} ${elapsed ? styles.elapsed : ''}`}
+    >
       <summary className={styles.summary}>
         <span className={styles.summaryContent}>
           <span className={styles.scope}>
