@@ -7,12 +7,14 @@
 
 @font-face {
   font-family: 'Outfit Rome';
+  font-display: swap;
   src: url('@/assets/rome/outfit.woff2') format('woff2');
   font-weight: 100 900;
 }
 
 @font-face {
   font-family: 'KuaiLe Rome';
+  font-display: swap;
   src: url('@/assets/rome/kuaile.woff2') format('woff2');
 }
 
@@ -49,6 +51,7 @@ html:not([data-theme]) {
 
   --rome-title: #ee4480;
   --rome-title-edge: #fff8f9;
+  --rome-empty: #ffe3c8;
   --rome-glass: rgb(255 255 255 / 0.8);
   --rome-glass-border: rgb(255 255 255 / 0.75);
   --viz-success: #17836e;
@@ -90,6 +93,7 @@ html[data-theme='dark'] {
 
   --rome-title: #ffa3c2;
   --rome-title-edge: #2a1a36;
+  --rome-empty: #54405b;
   --rome-glass: rgb(42 29 56 / 0.84);
   --rome-glass-border: rgb(255 255 255 / 0.1);
   --viz-success: #4cc3ab;
@@ -154,7 +158,7 @@ html:not([data-theme='white']) {
       height: 72px;
       flex-basis: 72px;
       border: 0;
-      background: url('@/assets/rome/nap.webp') center / cover no-repeat #ffe3c8;
+      background: url('@/assets/rome/nap.webp') center / cover no-repeat var(--rome-empty);
 
       svg {
         display: none;
@@ -200,7 +204,7 @@ html:not([data-theme='white']) {
   }
 
   // 手机侧栏盖在内容上，不能透明
-  @media (max-width: $breakpoint-mobile) {
+  @media (max-width: $breakpoint-mobile), (prefers-reduced-transparency: reduce) {
     .sidebar {
       background: var(--bg-primary);
       backdrop-filter: none;

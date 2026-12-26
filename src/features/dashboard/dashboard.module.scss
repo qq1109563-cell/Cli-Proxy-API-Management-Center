@@ -385,6 +385,19 @@
   }
 
   @media (max-width: 460px) {
+    gap: 10px;
+
+    .statTile {
+      padding: 14px;
+    }
+
+    .statValue {
+      font-size: clamp(20px, 5.7vw, 26px);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  @media (max-width: 339px) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

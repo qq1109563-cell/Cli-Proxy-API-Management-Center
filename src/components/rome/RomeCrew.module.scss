@@ -45,7 +45,7 @@
 
   img {
     display: block;
-    height: clamp(92px, 7.6vw, 114px);
+    height: clamp(72px, 6.6vw, 104px);
     margin-left: -26px;
     animation: bob 3.4s ease-in-out infinite;
   }
@@ -60,8 +60,22 @@
   background: color-mix(in srgb, var(--primary-solid) 24%, var(--bg-primary));
   object-fit: cover;
 
-  &[data-asleep] {
+  &[data-face-state='disabled'] {
     filter: grayscale(0.85);
+  }
+
+  &[data-face-state='error'] {
+    outline: 2px solid var(--viz-failure);
+    outline-offset: 1px;
+    transform: rotate(-10deg);
+  }
+
+  &[data-face-state='busy'] {
+    outline: 2px dashed var(--primary-color);
+    outline-offset: 1px;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: bob 1.2s ease-in-out infinite;
+    }
   }
 }
 
@@ -116,9 +130,30 @@
 @media (max-width: $breakpoint-mobile) {
   .banner {
     margin-top: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px 0;
+    gap: 4px;
+
+    .title {
+      font-size: clamp(18px, 4.8vw, 23px);
+      padding-bottom: 8px;
+      flex-shrink: 1;
+      overflow-wrap: anywhere;
+    }
   }
 
-  .crew img:nth-child(n + 6) {
+  .crew {
+    flex-shrink: 0;
+    padding-left: 16px;
+  }
+
+  .crew img {
+    margin-left: -16px;
+    height: clamp(48px, 14vw, 72px);
+  }
+
+  .crew img:nth-child(n + 4) {
     display: none;
   }
 

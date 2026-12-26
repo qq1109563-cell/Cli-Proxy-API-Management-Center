@@ -34,3 +34,9 @@ export function romeFaceInitial(provider: string): string {
   const value = provider.trim();
   return value ? Array.from(value)[0]!.toUpperCase() : '';
 }
+
+export function romeFaceState(flags: { disabled: boolean; problem: boolean; refreshing: boolean }) {
+  if (flags.disabled) return 'disabled';
+  if (flags.problem) return 'error';
+  return flags.refreshing ? 'busy' : 'idle';
+}

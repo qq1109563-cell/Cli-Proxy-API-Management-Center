@@ -1,3 +1,4 @@
+import { romeFaceState } from '@/components/rome/romeFaceKey';
 import { RomeFace } from '@/components/rome/RomeFace';
 import { useState, type CSSProperties } from 'react';
 import { getAuthFileRefreshKey } from '@/features/authFiles/manualRefresh';
@@ -156,7 +157,18 @@ export function AuthFileCard(props: AuthFileCardProps) {
             title={t('auth_files.card_select', { name: file.name })}
           />
         )}
-        <RomeFace provider={providerKey} asleep={file.disabled === true} />
+        <RomeFace
+          provider={providerKey}
+          state={romeFaceState({
+            disabled: file.disabled === true || file.status === 'disabled',
+            problem:
+              needsSignIn ||
+              file.status === 'error' ||
+              showStatusWarning ||
+              file.unavailable === true,
+            refreshing: isManualRefreshing,
+          })}
+        />
         <h3 className={styles.identity}>
           <span
             className={styles.providerBadge}
